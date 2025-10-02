@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面跳转检测</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .loading {
+            text-align: center;
+            color: #333;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading">
+        <div class="spinner"></div>
+        <p>正在检测页面...</p>
+    </div>
+
+    <script>
+        // 检测 indec.html 是否存在
+        fetch('indec.html', { method: 'HEAD' })
+            .then(response => {
+                if (response.ok) {
+                    // 存在则跳转到 indec.html
+                    window.location.href = 'indec.html';
+                } else {
+                    // 不存在则跳转到 ERROR503.html
+                    window.location.href = 'ERROR503.html';
+                }
+            })
+            .catch(error => {
+                // 发生错误时跳转到 ERROR503.html
+                console.error('检测失败:', error);
+                window.location.href = 'ERROR503.html';
+            });
+    </script>
+</body>
+</html>

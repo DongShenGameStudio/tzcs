@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERROR503 服务不可用</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e6e6e6;
+            text-align: center;
+            padding: 50px 20px;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+        }
+        h1 {
+            color: #4cc9f0;
+            font-size: 56px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+        }
+        h2 {
+            color: #a9d6e5;
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        .error-code {
+            color: #4cc9f0;
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        .reason {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #4361ee;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .reason:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        .reason h3 {
+            color: #4cc9f0;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        .reason p {
+            margin: 0;
+            line-height: 1.7;
+        }
+        .refresh-btn {
+            background: linear-gradient(45deg, #4361ee, #4cc9f0);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+            font-weight: 600;
+        }
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+        .footer {
+            margin-top: 40px;
+            color: #89a2b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .checking-status {
+            color: #a9d6e5;
+            margin-top: 20px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .loader {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 2px solid #4cc9f0;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>503</h1>
+        <h2>服务暂时不可用</h2>
+        <div class="error-code">错误代码：ERROR503</div>
+        
+        <div class="reason">
+            <h3>🔥 服务器过载</h3>
+            <p>当前服务器已过载，可能因用户访问量太大。</p>
+        </div>
+        
+        <div class="reason">
+            <h3>🔧 服务器升级或维护</h3>
+            <p>当前服务器正在升级/维护，可能因网站或后台服务临时关闭进行升级或修复，请稍后再试。</p>
+        </div>
+        
+        <div class="reason">
+            <h3>🔗 依赖服务故障</h3>
+            <p>目前可能是依赖服务故障，如数据库、第三方 API 出错，导致主服务无法正常响应。</p>
+        </div>
+        
+        <button class="refresh-btn" onclick="location.reload()">刷新页面</button>
+        
+        <div id="checkingStatus" class="checking-status" style="display: none;">
+            <div class="loader"></div>
+            <span>正在检查服务状态...</span>
+        </div>
+        
+        <div class="footer">
+            <p>请稍后再试，或联系网站管理员获取帮助</p>
+            <p>© 2025 技术支持团队</p>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载后检查 index.html 是否存在
+        window.addEventListener('load', function() {
+            const checkingStatus = document.getElementById('checkingStatus');
+            checkingStatus.style.display = 'flex';
+            
+            // 检查 index.html 文件是否存在
+            fetch('index.html', { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        // 如果文件存在，跳转到 index.html
+                        window.location.href = 'index.html';
+                    } else {
+                        checkingStatus.style.display = 'none';
+                    }
+                })
+                .catch(error => {
+                    console.log('index.html 不存在或无法访问');
+                    checkingStatus.style.display = 'none';
+                });
+        });
+    </script>
+</body>
+</html>
